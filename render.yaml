@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: west-india-tour
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"

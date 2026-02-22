@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>West India Study Tour</title>
+<style>
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:5px;text-align:center}
+.reserved{background:#ffcccc}
+</style>
+</head>
+<body>
+
+<h1>WEST INDIA STUDY TOUR</h1>
+
+<form action="/save" method="POST">
+
+<h3>Instruction by Group Leader</h3>
+<textarea name="instruction" rows="4" style="width:100%">{{data.instruction}}</textarea>
+
+<h3>Seating Arrangement (2×2 Bus)</h3>
+<table>
+<tr><th>L1</th><th>L2</th><th>R1</th><th>R2</th></tr>
+
+<tr>
+<td class="reserved">RESERVED</td>
+<td class="reserved">RESERVED</td>
+<td><input name="seats" value="{{data.seats[0]}}"></td>
+<td><input name="seats" value="{{data.seats[1]}}"></td>
+</tr>
+
+{% for i in range(2,44,4) %}
+<tr>
+<td><input name="seats" value="{{data.seats[i]}}"></td>
+<td><input name="seats" value="{{data.seats[i+1]}}"></td>
+<td><input name="seats" value="{{data.seats[i+2]}}"></td>
+<td><input name="seats" value="{{data.seats[i+3]}}"></td>
+</tr>
+{% endfor %}
+
+</table>
+
+<h3>Loading / Unloading Team (7)</h3>
+
+{% for i in range(7) %}
+<input name="loading" value="{{data.loading[i]}}">
+{% endfor %}
+
+<h3>Tour Plan</h3>
+
+<table>
+<tr><th>Location</th><th>Distance</th><th>Hotel</th><th>Map</th></tr>
+<tr><td>Nagpur</td><td>Train</td><td>Hotel Swag Stay</td><td><a href="https://maps.app.goo.gl/nW4vbyd6yQGHimrA6" target="_blank">Open</a></td></tr>
+<tr><td>Aurangabad</td><td>524 km</td><td>Hotel Greenscape</td><td><a href="https://maps.app.goo.gl/YarsZgP7BzYCK8qs9" target="_blank">Open</a></td></tr>
+<tr><td>Nashik</td><td>228 km</td><td>Hotel Chandrashekar</td><td><a href="https://maps.app.goo.gl/2c9rCoBGQAM6xb2W9" target="_blank">Open</a></td></tr>
+<tr><td>Goa</td><td>Train</td><td>Zone Connect</td><td><a href="https://maps.app.goo.gl/E9opHhm9NY9XA1uB7" target="_blank">Open</a></td></tr>
+</table>
+
+<br>
+<button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>
